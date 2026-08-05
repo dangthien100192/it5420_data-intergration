@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-integration-theory"
+version = "3.0.0"
+description = "End-to-end product integration using GAV/LAV/GLAV, XGBoost, PhoBERT, constrained clustering and provenance"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["integration*", "product_crawler*", "api*"]
+exclude = ["tests*", "scripts*", "sample_data*", "output*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

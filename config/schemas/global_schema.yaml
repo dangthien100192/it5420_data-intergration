@@ -1,0 +1,25 @@
+name: commerce_global_v1
+open_world_assumption: true
+entities:
+  Product:
+    key: canonical_product_id
+    attributes: [name, display_name, brand, category, description, images]
+  Variant:
+    key: canonical_variant_id
+    attributes: [model, ram, storage, color, sku]
+  Offer:
+    key: [source, source_product_id, observed_at]
+    attributes: [price, list_price, currency, availability, url]
+  Specification:
+    key: [source_record_ref, normalized_key]
+    attributes: [raw_key, raw_value, normalized_key, normalized_value, unit]
+  SourceRecord:
+    key: [source, source_product_id]
+    attributes: [url, crawl_time, wrapper_version, content_hash]
+constraints:
+  egd:
+    - "same_variant(x,y) and storage(x)!=storage(y) -> contradiction"
+    - "same_variant(x,y) and model(x)!=model(y) -> contradiction"
+  tgd:
+    - "Offer(o,p,...) -> exists s SourceRecord(s,...)"
+    - "Variant(v,p,...) -> Product(p,...)"

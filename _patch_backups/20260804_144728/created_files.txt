@@ -1,0 +1,8 @@
+﻿CRAWLER_CURRENT.sha256
+data/labeling/pilot_hard_negatives_reviewed.csv
+docs/NON_PRODUCT_CLEANUP_AND_HARD_NEGATIVES.md
+PATCH_NOTES_NON_PRODUCT_HARD_NEGATIVE.md
+product_crawler/utils/product_page.py
+scripts/remove_non_product_records.py
+tests/test_hard_negative_rules.py
+tests/test_non_product_filter.py

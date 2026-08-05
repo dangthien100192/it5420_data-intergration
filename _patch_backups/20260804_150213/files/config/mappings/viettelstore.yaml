@@ -1,0 +1,106 @@
+source: viettelstore
+version: '2.0'
+strategy: GLAV
+global_schema: commerce_global_v1
+local_schema:
+  product_name: Tên hiển thị từ JSON-LD/h1
+  sale_price: Giá bán hiện tại
+  list_price: Giá niêm yết
+  manufacturer: Hãng
+  technical_parameters: Bảng thông số
+  colour_options: Màu
+  category_path: Breadcrumbs
+category_map:
+  điện thoại: PHONE
+  dien-thoai: PHONE
+  dtdd: PHONE
+  mobile: PHONE
+  laptop: LAPTOP
+  máy tính xách tay: LAPTOP
+  máy tính bảng: TABLET
+  tablet: TABLET
+  đồng hồ: SMARTWATCH
+  watch: SMARTWATCH
+lav:
+  view_name: VTS_ProductPage
+  covers:
+  - Product
+  - Variant
+  - Offer
+  - Specification
+  - SourceRecord
+  access_pattern: crawl_product_page
+  completeness: open_world
+  description: VTS_ProductPage(...) ⊆ GlobalProduct ⋈ Offer ⋈ Specification
+gav:
+  description: Global relations are materialized as unions of transformed source views.
+  relations:
+    GlobalProduct: π/transform(VTS_ProductPage)
+    GlobalOffer: π/transform(VTS_ProductPage)
+rules:
+- id: vts-p1
+  source: local.product_name
+  target: Product.name
+  transform: normalize_title
+  confidence: 0.95
+  required: true
+- id: vts-p2
+  source: local.product_name
+  target: Product.display_name
+  transform: text
+  confidence: 0.95
+  required: true
+- id: vts-p3
+  source: local.manufacturer
+  target: Product.brand
+  transform: normalize_brand
+  confidence: 0.95
+- id: vts-p4
+  source: local.category_name
+  target: Product.category
+  transform: normalize_category
+  confidence: 0.95
+- id: vts-p5
+  source: local.sale_price
+  target: Offer.price
+  transform: integer_price
+  confidence: 0.95
+- id: vts-p6
+  source: local.list_price
+  target: Offer.list_price
+  transform: integer_price
+  confidence: 0.95
+- id: vts-p7
+  source: local.currency
+  target: Offer.currency
+  transform: text
+  confidence: 0.95
+- id: vts-p8
+  source: local.stock_status
+  target: Offer.availability
+  transform: text
+  confidence: 0.95
+- id: vts-p9
+  source: local.colour_options
+  target: Variant.colors
+  transform: list_text
+  confidence: 0.95
+- id: vts-p10
+  source: local.technical_parameters
+  target: Specification.raw
+  transform: identity
+  confidence: 0.95
+- id: vts-p11
+  source: local.images
+  target: Product.images
+  transform: list_text
+  confidence: 0.95
+tgds:
+- id: viettelstore-tgd-source-record
+  logic: VTS_ProductPage(x,n,p,...) -> exists s SourceRecord(s,x,"viettelstore")
+  when: Product.name
+  then:
+  - target: SourceRecord.source
+    constant: viettelstore
+  - target: SourceRecord.record_kind
+    constant: PRODUCT_PAGE

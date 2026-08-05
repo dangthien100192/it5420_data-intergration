@@ -1,0 +1,106 @@
+source: thegioididong
+version: '2.0'
+strategy: GLAV
+global_schema: commerce_global_v1
+local_schema:
+  name: Tên sản phẩm
+  price_online: Giá online
+  price_market: Giá gạch
+  brand: Hãng
+  parameter_list: Danh sách thông số
+  color_variants: Màu
+  category_slug: Loại sản phẩm
+category_map:
+  điện thoại: PHONE
+  dien-thoai: PHONE
+  dtdd: PHONE
+  mobile: PHONE
+  laptop: LAPTOP
+  máy tính xách tay: LAPTOP
+  máy tính bảng: TABLET
+  tablet: TABLET
+  đồng hồ: SMARTWATCH
+  watch: SMARTWATCH
+lav:
+  view_name: TGDD_Product
+  covers:
+  - Product
+  - Variant
+  - Offer
+  - Specification
+  - SourceRecord
+  access_pattern: crawl_product_page
+  completeness: open_world
+  description: TGDD_Product(...) ⊆ GlobalProduct ⋈ Offer ⋈ Specification
+gav:
+  description: Global relations are materialized as unions of transformed source views.
+  relations:
+    GlobalProduct: π/transform(TGDD_Product)
+    GlobalOffer: π/transform(TGDD_Product)
+rules:
+- id: tgdd-p1
+  source: local.name
+  target: Product.name
+  transform: normalize_title
+  confidence: 0.95
+  required: true
+- id: tgdd-p2
+  source: local.name
+  target: Product.display_name
+  transform: text
+  confidence: 0.95
+  required: true
+- id: tgdd-p3
+  source: local.brand
+  target: Product.brand
+  transform: normalize_brand
+  confidence: 0.95
+- id: tgdd-p4
+  source: local.category_slug
+  target: Product.category
+  transform: normalize_category
+  confidence: 0.95
+- id: tgdd-p5
+  source: local.price_online
+  target: Offer.price
+  transform: integer_price
+  confidence: 0.95
+- id: tgdd-p6
+  source: local.price_market
+  target: Offer.list_price
+  transform: integer_price
+  confidence: 0.95
+- id: tgdd-p7
+  source: local.currency
+  target: Offer.currency
+  transform: text
+  confidence: 0.95
+- id: tgdd-p8
+  source: local.stock_state
+  target: Offer.availability
+  transform: text
+  confidence: 0.95
+- id: tgdd-p9
+  source: local.color_variants
+  target: Variant.colors
+  transform: list_text
+  confidence: 0.95
+- id: tgdd-p10
+  source: local.parameter_list
+  target: Specification.raw
+  transform: identity
+  confidence: 0.95
+- id: tgdd-p11
+  source: local.product_images
+  target: Product.images
+  transform: list_text
+  confidence: 0.95
+tgds:
+- id: thegioididong-tgd-source-record
+  logic: TGDD_Product(x,n,p,...) -> exists s SourceRecord(s,x,"thegioididong")
+  when: Product.name
+  then:
+  - target: SourceRecord.source
+    constant: thegioididong
+  - target: SourceRecord.record_kind
+    constant: PRODUCT_PAGE

@@ -1,0 +1,19 @@
+Scrapy>=2.12,<3
+scrapy-playwright>=0.0.43,<1
+playwright>=1.49,<2
+pymongo>=4.8,<5
+elasticsearch>=8.9,<9
+python-dotenv>=1,<2
+itemadapter>=0.9,<1
+lxml>=5,<7
+rapidfuzz>=3.9,<4
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+pydantic>=2.8,<3
+pytest>=8,<9
+
+PyYAML>=6,<7
+jsonschema>=4.22,<5
+
+# IANA timezone database for zoneinfo on Windows
+tzdata>=2025.2

@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+output/*
+!output/.gitkeep
+data/labeling/*
+!data/labeling/.gitkeep
+data/training/*
+!data/training/.gitkeep
+models/*
+!models/.gitkeep
+data/snapshots/
+*.log

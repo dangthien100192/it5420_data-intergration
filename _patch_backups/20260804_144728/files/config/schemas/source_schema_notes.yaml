@@ -1,0 +1,10 @@
+principle: Preserve local semantics before mapping.
+sources:
+  viettelstore:
+    distinguishing_fields: [product_name, sale_price, list_price, technical_parameters, colour_options]
+  fptshop:
+    distinguishing_fields: [product_title, current_price, old_price, spec_table, variant_colors]
+  thegioididong:
+    distinguishing_fields: [name, price_online, price_market, parameter_list, color_variants]
+  cellphones:
+    distinguishing_fields: [product_name, special_price, regular_price, technical_info, linked_colors]

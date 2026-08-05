@@ -1,0 +1,106 @@
+source: cellphones
+version: '2.0'
+strategy: GLAV
+global_schema: commerce_global_v1
+local_schema:
+  product_name: Tên sản phẩm
+  special_price: Giá khuyến mại
+  regular_price: Giá thường
+  brand_name: Hãng
+  technical_info: Thông số kỹ thuật
+  linked_colors: Màu
+  catalog_category: Danh mục
+category_map:
+  điện thoại: PHONE
+  dien-thoai: PHONE
+  dtdd: PHONE
+  mobile: PHONE
+  laptop: LAPTOP
+  máy tính xách tay: LAPTOP
+  máy tính bảng: TABLET
+  tablet: TABLET
+  đồng hồ: SMARTWATCH
+  watch: SMARTWATCH
+lav:
+  view_name: CPS_ProductPage
+  covers:
+  - Product
+  - Variant
+  - Offer
+  - Specification
+  - SourceRecord
+  access_pattern: crawl_product_page
+  completeness: open_world
+  description: CPS_ProductPage(...) ⊆ GlobalProduct ⋈ Offer ⋈ Specification
+gav:
+  description: Global relations are materialized as unions of transformed source views.
+  relations:
+    GlobalProduct: π/transform(CPS_ProductPage)
+    GlobalOffer: π/transform(CPS_ProductPage)
+rules:
+- id: cps-p1
+  source: local.product_name
+  target: Product.name
+  transform: normalize_title
+  confidence: 0.95
+  required: true
+- id: cps-p2
+  source: local.product_name
+  target: Product.display_name
+  transform: text
+  confidence: 0.95
+  required: true
+- id: cps-p3
+  source: local.brand_name
+  target: Product.brand
+  transform: normalize_brand
+  confidence: 0.95
+- id: cps-p4
+  source: local.catalog_category
+  target: Product.category
+  transform: normalize_category
+  confidence: 0.95
+- id: cps-p5
+  source: local.special_price
+  target: Offer.price
+  transform: integer_price
+  confidence: 0.95
+- id: cps-p6
+  source: local.regular_price
+  target: Offer.list_price
+  transform: integer_price
+  confidence: 0.95
+- id: cps-p7
+  source: local.currency_code
+  target: Offer.currency
+  transform: text
+  confidence: 0.95
+- id: cps-p8
+  source: local.stock_label
+  target: Offer.availability
+  transform: text
+  confidence: 0.95
+- id: cps-p9
+  source: local.linked_colors
+  target: Variant.colors
+  transform: list_text
+  confidence: 0.95
+- id: cps-p10
+  source: local.technical_info
+  target: Specification.raw
+  transform: identity
+  confidence: 0.95
+- id: cps-p11
+  source: local.gallery_images
+  target: Product.images
+  transform: list_text
+  confidence: 0.95
+tgds:
+- id: cellphones-tgd-source-record
+  logic: CPS_ProductPage(x,n,p,...) -> exists s SourceRecord(s,x,"cellphones")
+  when: Product.name
+  then:
+  - target: SourceRecord.source
+    constant: cellphones
+  - target: SourceRecord.record_kind
+    constant: PRODUCT_PAGE

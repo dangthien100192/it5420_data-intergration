@@ -1,0 +1,9 @@
+text_a,text_b,brand_a,brand_b,model_a,model_b,storage_a,storage_b,ram_a,ram_b,category_a,category_b,price_a,price_b,label,group
+Apple iPhone 15 Pro Max 256GB,iPhone 15 ProMax 256 GB chính hãng VN/A,Apple,Apple,iPhone 15 Pro Max,iPhone 15 Pro Max,256 GB,256 GB,8 GB,8 GB,Điện thoại,Điện thoại,24990000,25990000,1,iphone15pm256
+Điện thoại iPhone 15 Pro Max 256GB,Apple iPhone 15 Pro Max 256G,Apple,Apple,iPhone 15 Pro Max,iPhone 15 Pro Max,256 GB,256 GB,8 GB,8 GB,Điện thoại,Điện thoại,25490000,24990000,1,iphone15pm256
+Apple iPhone 15 Pro Max 128GB,iPhone 15 Pro Max 256GB,Apple,Apple,iPhone 15 Pro Max,iPhone 15 Pro Max,128 GB,256 GB,8 GB,8 GB,Điện thoại,Điện thoại,22990000,24990000,0,iphone15pm
+Samsung Galaxy S24 Ultra 12GB 256GB,Samsung S24 Ultra 256 GB,Samsung,Samsung,Galaxy S24 Ultra,Galaxy S24 Ultra,256 GB,256 GB,12 GB,12 GB,Điện thoại,Điện thoại,26990000,27490000,1,s24u256
+Samsung Galaxy S24 8GB 256GB,Samsung Galaxy S24 Ultra 12GB 256GB,Samsung,Samsung,Galaxy S24,Galaxy S24 Ultra,256 GB,256 GB,8 GB,12 GB,Điện thoại,Điện thoại,18990000,26990000,0,s24
+MacBook Air M3 8GB 256GB,Apple MacBook Air 13 M3 8GB 256GB,Apple,Apple,MacBook Air M3,MacBook Air M3,256 GB,256 GB,8 GB,8 GB,Laptop,Laptop,24990000,25490000,1,macairm3
+MacBook Air M3 8GB 256GB,MacBook Air M3 16GB 256GB,Apple,Apple,MacBook Air M3,MacBook Air M3,256 GB,256 GB,8 GB,16 GB,Laptop,Laptop,24990000,28990000,0,macairm3
+Xiaomi Redmi Note 13 Pro 5G 8GB 256GB,Redmi Note 13 Pro 5G 8/256GB,Xiaomi,Xiaomi,Redmi Note 13 Pro 5G,Redmi Note 13 Pro 5G,256 GB,256 GB,8 GB,8 GB,Điện thoại,Điện thoại,7490000,7690000,1,redmin13p

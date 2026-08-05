@@ -1,0 +1,3 @@
+﻿product_crawler/spiders/fptshop.py
+product_crawler/utils/product_page.py
+tests/test_fptshop_url_filter.py

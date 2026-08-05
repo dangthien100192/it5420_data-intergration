@@ -1,0 +1,41 @@
+import scrapy
+
+
+class ProductItem(scrapy.Item):
+    source = scrapy.Field()
+    source_product_id = scrapy.Field()
+    url = scrapy.Field()
+    canonical_url = scrapy.Field()
+    title = scrapy.Field()
+    category = scrapy.Field()
+    brand = scrapy.Field()
+    price = scrapy.Field()
+    original_price = scrapy.Field()
+    currency = scrapy.Field()
+    availability = scrapy.Field()
+    description = scrapy.Field()
+    specifications = scrapy.Field()
+    colors = scrapy.Field()
+    images = scrapy.Field()
+    breadcrumbs = scrapy.Field()
+    crawl_time = scrapy.Field()
+    content_hash = scrapy.Field()
+    extraction_method = scrapy.Field()
+    field_provenance = scrapy.Field()
+    schema_version = scrapy.Field()
+    raw_html = scrapy.Field()
+    raw_html_path = scrapy.Field()
+    local = scrapy.Field()
+    local_schema_name = scrapy.Field()
+    wrapper_version = scrapy.Field()
+    integrated_fact = scrapy.Field()
+
+
+class CrawlErrorItem(scrapy.Item):
+    record_type = scrapy.Field()
+    source = scrapy.Field()
+    url = scrapy.Field()
+    error_type = scrapy.Field()
+    message = scrapy.Field()
+    status_code = scrapy.Field()
+    crawl_time = scrapy.Field()

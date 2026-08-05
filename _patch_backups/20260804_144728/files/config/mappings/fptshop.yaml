@@ -1,0 +1,106 @@
+source: fptshop
+version: '2.0'
+strategy: GLAV
+global_schema: commerce_global_v1
+local_schema:
+  product_title: Tên sản phẩm
+  current_price: Giá hiện tại
+  old_price: Giá cũ
+  brand_label: Hãng
+  spec_table: Bảng cấu hình
+  variant_colors: Màu/phiên bản
+  breadcrumb_category: Nhóm hàng
+category_map:
+  điện thoại: PHONE
+  dien-thoai: PHONE
+  dtdd: PHONE
+  mobile: PHONE
+  laptop: LAPTOP
+  máy tính xách tay: LAPTOP
+  máy tính bảng: TABLET
+  tablet: TABLET
+  đồng hồ: SMARTWATCH
+  watch: SMARTWATCH
+lav:
+  view_name: FPT_ProductDetail
+  covers:
+  - Product
+  - Variant
+  - Offer
+  - Specification
+  - SourceRecord
+  access_pattern: crawl_product_page
+  completeness: open_world
+  description: FPT_ProductDetail(...) ⊆ GlobalProduct ⋈ Offer ⋈ Specification
+gav:
+  description: Global relations are materialized as unions of transformed source views.
+  relations:
+    GlobalProduct: π/transform(FPT_ProductDetail)
+    GlobalOffer: π/transform(FPT_ProductDetail)
+rules:
+- id: fpt-p1
+  source: local.product_title
+  target: Product.name
+  transform: normalize_title
+  confidence: 0.95
+  required: true
+- id: fpt-p2
+  source: local.product_title
+  target: Product.display_name
+  transform: text
+  confidence: 0.95
+  required: true
+- id: fpt-p3
+  source: local.brand_label
+  target: Product.brand
+  transform: normalize_brand
+  confidence: 0.95
+- id: fpt-p4
+  source: local.breadcrumb_category
+  target: Product.category
+  transform: normalize_category
+  confidence: 0.95
+- id: fpt-p5
+  source: local.current_price
+  target: Offer.price
+  transform: integer_price
+  confidence: 0.95
+- id: fpt-p6
+  source: local.old_price
+  target: Offer.list_price
+  transform: integer_price
+  confidence: 0.95
+- id: fpt-p7
+  source: local.currency_code
+  target: Offer.currency
+  transform: text
+  confidence: 0.95
+- id: fpt-p8
+  source: local.availability_text
+  target: Offer.availability
+  transform: text
+  confidence: 0.95
+- id: fpt-p9
+  source: local.variant_colors
+  target: Variant.colors
+  transform: list_text
+  confidence: 0.95
+- id: fpt-p10
+  source: local.spec_table
+  target: Specification.raw
+  transform: identity
+  confidence: 0.95
+- id: fpt-p11
+  source: local.image_gallery
+  target: Product.images
+  transform: list_text
+  confidence: 0.95
+tgds:
+- id: fptshop-tgd-source-record
+  logic: FPT_ProductDetail(x,n,p,...) -> exists s SourceRecord(s,x,"fptshop")
+  when: Product.name
+  then:
+  - target: SourceRecord.source
+    constant: fptshop
+  - target: SourceRecord.record_kind
+    constant: PRODUCT_PAGE
