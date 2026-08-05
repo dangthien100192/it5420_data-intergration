@@ -45,6 +45,8 @@ ML/PhoBERT nên dùng môi trường Python 3.11 hoặc 3.12 riêng nếu PyTorc
 
 ```powershell
 python -m pip install -r requirements-ml.txt
+python -m pip install -U scrapy-playwright playwright
+python -m playwright install chromium
 ```
 
 Khởi tạo dịch vụ và index:
@@ -68,7 +70,12 @@ Pilot crawl, ví dụ 30 sản phẩm mỗi nguồn:
 python -m scrapy crawl fptshop -a max_products=30 -s LOG_LEVEL=INFO -O output\fptshop-pilot.jsonl
 python -m scrapy crawl cellphones -a max_products=30 -s LOG_LEVEL=INFO -O output\cellphones-pilot.jsonl
 python -m scrapy crawl thegioididong -a max_products=30 -s LOG_LEVEL=INFO -O output\thegioididong-pilot.jsonl
-python -m scrapy crawl viettelstore -a max_products=30 -s LOG_LEVEL=INFO -O output\viettelstore-pilot.jsonl
+python -m scrapy crawl viettelstore `
+  -a max_products=10000 `
+  -s VIETTEL_USE_PLAYWRIGHT=True `
+  -s VIETTEL_MAX_LOAD_MORE=100 `
+  -s LOG_LEVEL=INFO `
+  -O output\viettelstore.jsonl
 ```
 
 ## 3. Kiểm tra dữ liệu pilot
